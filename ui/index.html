@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WSLC 容器管理器</title>
+  <link rel="stylesheet" href="vendor/xterm.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24"><path d="M3 9h5v4H3zM9.5 9h5v4h-5zM16 9h5v4h-5zM6.2 4h5v4h-5zM12.8 4h5v4h-5zM2 16.5h20" /></svg>
+        </div>
+        <div>
+          <div class="brand-title">WSLC 管理器</div>
+          <div class="brand-sub" id="wslc-version">检测中…</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a data-page="containers" class="active"><i data-icon="box"></i><span>容器</span><b class="count" id="count-containers"></b></a>
+        <a data-page="images"><i data-icon="layers"></i><span>镜像</span><b class="count" id="count-images"></b></a>
+        <a data-page="networks"><i data-icon="network"></i><span>网络</span><b class="count" id="count-networks"></b></a>
+        <a data-page="volumes"><i data-icon="database"></i><span>卷</span><b class="count" id="count-volumes"></b></a>
+        <a data-page="system"><i data-icon="cpu"></i><span>系统</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <label class="field-label">会话 (--session)</label>
+        <select id="session-select" title="选择 wslc 会话">
+          <option value="">默认会话</option>
+        </select>
+        <div class="footer-row">
+          <label class="switch-inline" title="自动刷新列表">
+            <input type="checkbox" id="auto-refresh" checked /> <span>自动刷新</span>
+          </label>
+          <button class="icon-btn" id="theme-toggle" title="切换主题"><i data-icon="sun"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
