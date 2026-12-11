@@ -6,6 +6,23 @@
 
 前往 [Releases](https://github.com/Leeyxin/wslc-gui/releases/latest) 下载最新的 Windows x64 单文件可执行程序（`wslc-gui-*-windows-x64.exe` 或 `.zip`），双击即可运行，无需安装。
 
+## 界面预览
+
+### 容器列表
+![容器列表](docs/screenshots/containers.png)
+
+### 内嵌交互式终端（ConPTY + xterm.js）
+![内嵌终端](docs/screenshots/terminal.png)
+
+### 容器详情概览
+![容器详情](docs/screenshots/detail-overview.png)
+
+### 运行新容器
+![运行新容器](docs/screenshots/run-modal.png)
+
+### 镜像管理
+![镜像管理](docs/screenshots/images.png)
+
 ## 功能
 
 | 模块 | 功能 |
