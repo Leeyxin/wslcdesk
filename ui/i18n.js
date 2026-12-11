@@ -4,8 +4,8 @@
  * ============================================================ */
 const I18N = {
   zh: {
-    appTitle: 'WSLC 容器管理器',
-    brandTitle: 'WSLC 管理器',
+    appTitle: 'WslcDesk',
+    brandTitle: 'WslcDesk',
     detecting: '检测中…',
     notFoundWslc: '未检测到 wslc',
     navContainers: '容器',
@@ -306,8 +306,8 @@ const I18N = {
   },
 
   en: {
-    appTitle: 'WSLC Container Manager',
-    brandTitle: 'WSLC Manager',
+    appTitle: 'WslcDesk',
+    brandTitle: 'WslcDesk',
     detecting: 'Detecting…',
     notFoundWslc: 'wslc not found',
     navContainers: 'Containers',

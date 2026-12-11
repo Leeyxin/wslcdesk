@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "WSLC 容器管理器",
-  "version": "0.2.0",
-  "identifier": "com.local.wslc-gui",
+  "productName": "WslcDesk",
+  "version": "0.2.1",
+  "identifier": "io.github.leeyxin.wslcdesk",
   "build": {
     "frontendDist": "../ui"
   },
@@ -10,7 +10,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "WSLC Manager",
+        "title": "WslcDesk",
         "width": 1280,
         "height": 800,
         "minWidth": 960,

@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="src-tauri/icons/icon.png" width="96" alt="WSLC Container Manager" />
+<img src="src-tauri/icons/icon.png" width="96" alt="WslcDesk" />
 
-# WSLC Container Manager
+# WslcDesk
 
 **A lightweight desktop GUI for Windows Subsystem for Linux Containers (`wslc.exe`), built with Tauri 2 (Rust + WebView2).**
 
 **English** | [简体中文](README.zh-CN.md)
 
-[![Release](https://img.shields.io/github/v/release/Leeyxin/wslc-gui?style=flat-square)](https://github.com/Leeyxin/wslc-gui/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64-0078D4?style=flat-square)](https://github.com/Leeyxin/wslc-gui/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Leeyxin/wslcdesk?style=flat-square)](https://github.com/Leeyxin/wslcdesk/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64-0078D4?style=flat-square)](https://github.com/Leeyxin/wslcdesk/releases/latest)
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ## Download
 
-Go to [Releases](https://github.com/Leeyxin/wslc-gui/releases/latest) and download the latest standalone Windows x64 executable (`wslc-gui-*-windows-x64.exe` or `.zip`). Double-click to run — no installation or runtime required.
+Go to [Releases](https://github.com/Leeyxin/wslcdesk/releases/latest) and download the latest standalone Windows x64 executable (`WslcDesk-*-windows-x64.exe` or `.zip`). Double-click to run — no installation or runtime required.
 
 ## Screenshots
 
@@ -57,7 +57,7 @@ Prerequisites: Rust (MSVC toolchain), Visual Studio Build Tools, and WebView2 (p
 ```powershell
 cd src-tauri
 cargo build --release
-# Output: src-tauri\target\release\wslc-gui.exe (single self-contained executable)
+# Output: src-tauri\target\release\wslcdesk.exe (single self-contained executable)
 ```
 
 The frontend in `ui/` is vanilla HTML/CSS/JS with zero build step (`ui/vendor/` bundles `xterm.js` 6.0).

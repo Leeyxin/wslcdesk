@@ -1,7 +1,7 @@
 [package]
-name = "wslc-gui"
-version = "0.2.0"
-description = "WSLC 容器管理器 - WSL 容器图形界面"
+name = "wslcdesk"
+version = "0.2.1"
+description = "WslcDesk - Lightweight desktop GUI for WSL containers (wslc)"
 edition = "2021"
 
 [build-dependencies]

@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="src-tauri/icons/icon.png" width="96" alt="WSLC 容器管理器" />
+<img src="src-tauri/icons/icon.png" width="96" alt="WslcDesk" />
 
-# WSLC 容器管理器
+# WslcDesk
 
 **基于 Tauri 2 (Rust + WebView2) 的轻量级 Windows Subsystem for Linux 容器（`wslc.exe`）桌面图形管理工具。**
 
 [English](README.md) | **简体中文**
 
-[![Release](https://img.shields.io/github/v/release/Leeyxin/wslc-gui?style=flat-square)](https://github.com/Leeyxin/wslc-gui/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64-0078D4?style=flat-square)](https://github.com/Leeyxin/wslc-gui/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Leeyxin/wslcdesk?style=flat-square)](https://github.com/Leeyxin/wslcdesk/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64-0078D4?style=flat-square)](https://github.com/Leeyxin/wslcdesk/releases/latest)
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ## 下载
 
-前往 [Releases](https://github.com/Leeyxin/wslc-gui/releases/latest) 下载最新的 Windows x64 单文件可执行程序（`wslc-gui-*-windows-x64.exe` 或 `.zip`），双击即可运行，无需安装或额外运行环境。
+前往 [Releases](https://github.com/Leeyxin/wslcdesk/releases/latest) 下载最新的 Windows x64 单文件可执行程序（`WslcDesk-*-windows-x64.exe` 或 `.zip`），双击即可运行，无需安装或额外运行环境。
 
 ## 界面预览
 
@@ -57,7 +57,7 @@
 ```powershell
 cd src-tauri
 cargo build --release
-# 产物：src-tauri\target\release\wslc-gui.exe（单文件，前端资源已内嵌）
+# 产物：src-tauri\target\release\wslcdesk.exe（单文件，前端资源已内嵌）
 ```
 
 前端位于 `ui/`，为纯 HTML/CSS/JS，无需 npm 构建（`ui/vendor/` 已内置 `xterm.js` 6.0）。

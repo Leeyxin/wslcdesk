@@ -4245,8 +4245,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "wslc-gui"
-version = "0.2.0"
+name = "wslcdesk"
+version = "0.2.1"
 dependencies = [
  "portable-pty",
  "serde",
