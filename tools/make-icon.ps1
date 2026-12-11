@@ -1,33 +1,54 @@
-# Generates src-tauri/icons/icon.png and icon.ico (PNG-compressed ICO, multiple sizes)
+# Renders src-tauri/icons/icon.svg via Edge headless into icon.png (256x256) and multi-size icon.ico
+$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
+
 $root = Split-Path -Parent $PSScriptRoot
 $out = Join-Path $root 'src-tauri\icons'
-New-Item -ItemType Directory -Force $out | Out-Null
+$svgPath = Join-Path $out 'icon.svg'
+$rawPng = Join-Path $env:TEMP 'wslc-icon-512.png'
+$htmlPath = Join-Path $env:TEMP 'wslc-icon-render.html'
 
-function New-IconBitmap([int]$s) {
+$edge = @(
+    "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
+    "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe"
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $edge) { throw "Microsoft Edge not found" }
+
+$svg = Get-Content -Raw -Encoding UTF8 $svgPath
+@"
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;width:512px;height:512px;background:transparent;overflow:hidden}
+svg{display:block;width:512px;height:512px}
+</style></head><body>$svg</body></html>
+"@ | Set-Content -Encoding UTF8 $htmlPath
+
+$url = 'file:///' + ($htmlPath -replace '\\', '/')
+$profileDir = Join-Path $env:TEMP ('edge-icon-' + [guid]::NewGuid().ToString('N'))
+$proc = Start-Process -FilePath $edge -ArgumentList @(
+    '--headless=new',
+    '--disable-gpu',
+    '--no-first-run',
+    '--no-default-browser-check',
+    "--user-data-dir=$profileDir",
+    '--force-device-scale-factor=1',
+    '--default-background-color=00000000',
+    '--window-size=512,512',
+    "--screenshot=$rawPng",
+    $url
+) -Wait -PassThru -WindowStyle Hidden
+Remove-Item -Recurse -Force $profileDir -ErrorAction SilentlyContinue
+if (-not (Test-Path $rawPng)) { throw "Failed to render icon PNG (exit=$($proc.ExitCode))" }
+
+$src = [System.Drawing.Image]::FromFile($rawPng)
+function Resize-Bitmap([System.Drawing.Image]$img, [int]$s) {
     $bmp = New-Object System.Drawing.Bitmap $s, $s
     $g = [System.Drawing.Graphics]::FromImage($bmp)
-    $g.SmoothingMode = 'AntiAlias'
+    $g.CompositingQuality = 'HighQuality'
+    $g.InterpolationMode = 'HighQualityBicubic'
+    $g.SmoothingMode = 'HighQuality'
+    $g.PixelOffsetMode = 'HighQuality'
     $g.Clear([System.Drawing.Color]::Transparent)
-    $r = [int]($s * 0.18)
-    $path = New-Object System.Drawing.Drawing2D.GraphicsPath
-    $w = $s - 1
-    $path.AddArc(0, 0, $r * 2, $r * 2, 180, 90)
-    $path.AddArc($w - $r * 2, 0, $r * 2, $r * 2, 270, 90)
-    $path.AddArc($w - $r * 2, $w - $r * 2, $r * 2, $r * 2, 0, 90)
-    $path.AddArc(0, $w - $r * 2, $r * 2, $r * 2, 90, 90)
-    $path.CloseFigure()
-    $brush = New-Object System.Drawing.Drawing2D.LinearGradientBrush (New-Object System.Drawing.Point 0, 0), (New-Object System.Drawing.Point $s, $s), ([System.Drawing.Color]::FromArgb(255, 37, 99, 235)), ([System.Drawing.Color]::FromArgb(255, 14, 165, 233))
-    $g.FillPath($brush, $path)
-    # three stacked "container" boxes
-    $white = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(240, 255, 255, 255))
-    $bw = $s * 0.22; $bh = $s * 0.16; $gap = $s * 0.04
-    $y2 = $s * 0.56; $y1 = $y2 - $bh - $gap
-    $x0 = ($s - (3 * $bw + 2 * $gap)) / 2
-    for ($i = 0; $i -lt 3; $i++) { $g.FillRectangle($white, [single]($x0 + $i * ($bw + $gap)), [single]$y2, [single]$bw, [single]$bh) }
-    for ($i = 0; $i -lt 2; $i++) { $g.FillRectangle($white, [single]($x0 + $bw / 2 + $gap / 2 + $i * ($bw + $gap)), [single]$y1, [single]$bw, [single]$bh) }
-    $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(240, 255, 255, 255)), ([single]($s * 0.035))
-    $g.DrawLine($pen, [single]($s * 0.2), [single]($s * 0.8), [single]($s * 0.8), [single]($s * 0.8))
+    $g.DrawImage($img, 0, 0, $s, $s)
     $g.Dispose()
     return $bmp
 }
@@ -35,13 +56,15 @@ function New-IconBitmap([int]$s) {
 $sizes = 16, 24, 32, 48, 64, 128, 256
 $pngs = @()
 foreach ($s in $sizes) {
-    $b = New-IconBitmap $s
+    $b = Resize-Bitmap $src $s
     $ms = New-Object System.IO.MemoryStream
     $b.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)
     $pngs += , $ms.ToArray()
     if ($s -eq 256) { $b.Save((Join-Path $out 'icon.png'), [System.Drawing.Imaging.ImageFormat]::Png) }
     $b.Dispose()
 }
+$src.Dispose()
+
 $fs = [System.IO.File]::Create((Join-Path $out 'icon.ico'))
 $bw = New-Object System.IO.BinaryWriter $fs
 $bw.Write([UInt16]0); $bw.Write([UInt16]1); $bw.Write([UInt16]$sizes.Count)
@@ -55,4 +78,6 @@ for ($i = 0; $i -lt $sizes.Count; $i++) {
 }
 foreach ($d in $pngs) { $bw.Write($d) }
 $bw.Close()
-Write-Output "icons written to $out"
+
+Remove-Item $rawPng, $htmlPath -ErrorAction SilentlyContinue
+Write-Output "Rendered crisp icons to $out"

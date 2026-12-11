@@ -1,6 +1,6 @@
 [package]
 name = "wslc-gui"
-version = "0.1.0"
+version = "0.2.0"
 description = "WSLC 容器管理器 - WSL 容器图形界面"
 edition = "2021"
 

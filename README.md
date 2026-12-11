@@ -1,6 +1,6 @@
-# WSLC 容器管理器
+# <img src="src-tauri/icons/icon.png" width="36" align="absmiddle" alt="WSLC" /> WSLC 容器管理器 / WSLC Container Manager
 
-一个基于 **Tauri 2 (Rust + WebView2)** 的桌面图形界面，用于管理 Windows Subsystem for Linux 容器（`wslc.exe`）。
+一个基于 **Tauri 2 (Rust + WebView2)** 的桌面图形界面，用于管理 Windows Subsystem for Linux 容器（`wslc.exe`），支持**中英双语切换**与深色/浅色主题。
 
 ## 下载
 
@@ -8,8 +8,9 @@
 
 ## 界面预览
 
-### 容器列表
+### 容器列表（中文 / English）
 ![容器列表](docs/screenshots/containers.png)
+![Containers (English)](docs/screenshots/containers-en.png)
 
 ### 内嵌交互式终端（ConPTY + xterm.js）
 ![内嵌终端](docs/screenshots/terminal.png)
@@ -34,7 +35,7 @@
 | 网络 | 列表、创建（驱动/子网/网关/内部/IPv6）、检查、删除 |
 | 卷 | 列表、创建（guest/vhd 驱动、选项）、检查、删除 |
 | 系统 | 版本、会话列表/终止、`wslc info`、事件实时监视、打开 wslc 设置文件 |
-| 其他 | `--session` 会话切换、深色/浅色主题、F5 刷新 |
+| 其他 | `--session` 会话切换、**中英双语切换（中文 / English）**、深色/浅色主题、F5 刷新 |
 
 ## 构建
 

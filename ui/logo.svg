@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Squircle background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132247"/>
+      <stop offset="55%" stop-color="#0C1733"/>
+      <stop offset="100%" stop-color="#070D1F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="46%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#2563EB" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B1224" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <!-- Cube faces -->
+    <linearGradient id="topFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F1D45"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle container -->
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#bg)"/>
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#glow)"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="none" stroke="url(#rim)" stroke-width="5"/>
+
+  <!-- Isometric 3D Container Cube -->
+  <g filter="url(#drop)">
+    <!-- Top face -->
+    <polygon points="256,104 398,182 256,260 114,182" fill="url(#topFace)"/>
+    <!-- Subtle 2x2 modular grid on top face (Windows/Container motif) -->
+    <line x1="185" y1="143" x2="327" y2="221" stroke="#0C4A6E" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round"/>
+    <line x1="327" y1="143" x2="185" y2="221" stroke="#0C4A6E" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Left face (shipping container ribs) -->
+    <polygon points="114,182 256,260 256,408 114,330" fill="url(#leftFace)"/>
+    <g stroke="#93C5FD" stroke-opacity="0.34" stroke-width="7" stroke-linecap="round">
+      <line x1="149" y1="226" x2="149" y2="324"/>
+      <line x1="185" y1="246" x2="185" y2="344"/>
+      <line x1="221" y1="266" x2="221" y2="364"/>
+    </g>
+
+    <!-- Right face (WSL terminal panel) -->
+    <polygon points="256,260 398,182 398,330 256,408" fill="url(#rightFace)"/>
+    <!-- Terminal prompt ">_" skewed along right isometric plane -->
+    <g fill="none" stroke="#38BDF8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="288,290 318,298 288,336"/>
+      <line x1="330" y1="324" x2="364" y2="305"/>
+    </g>
+
+    <!-- Crisp isometric ridge highlights -->
+    <polyline points="114,182 256,260 398,182" fill="none" stroke="#E0F2FE" stroke-opacity="0.8" stroke-width="4.5" stroke-linejoin="round"/>
+    <line x1="256" y1="260" x2="256" y2="408" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="4"/>
+    <polygon points="256,104 398,182 398,330 256,408 114,330 114,182" fill="none" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+</svg>
